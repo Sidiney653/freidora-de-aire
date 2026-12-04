@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="assets/portada.webp" fetchpriority="high">
+<title>200 recetas para freidora de aire</title>
+<meta name="description" content="200 recetas para freidora de aire y seis bonos ilustrados en español. Recetario digital por US$ 7.">
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* ===== Paleta (fiel ao design system) ===== */
+  --oliva-dark:    #484F18;
+  --oliva-deep:    #383E12;
+  --musgo:         #486840;
+  --cta-green:     #46B850;
+  --cta-green-d:   #3aa043;
+  --ambar:         #D68839;
+  --ambar-d:       #c4762a;
+  --neon:          #21FF34;
+  --creme:         #FFFDE8;
+  --creme-soft:    #f5f1d6;
+  --branco:        #FFFFFF;
+  --preto:         #1A1A13;
+  --oliva-txt:     #60664C;
+
+  --font-head: 'Poppins', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+
+  --container: 1224px;
+  --radius: 18px;
+  --shadow-soft: 0 18px 50px -20px rgba(20,30,5,.45);
+  --shadow-card: 0 10px 30px -12px rgba(20,30,5,.30);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--preto);
+  background:var(--creme);
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.25;font-weight:800}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+.container{max-width:var(--container);width:100%;margin:0 auto;padding:0 22px}
+.section{padding:72px 0;position:relative}
+@media(max-width:768px){.section{padding:48px 0}}
+
+/* ===== Botões ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-head);font-weight:700;text-align:center;white-space:nowrap;
+  border:none;border-radius:60px;cursor:pointer;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, filter .25s;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+.btn-green{background:var(--cta-green);color:#fff;padding:17px 30px;font-size:15px;
+  box-shadow:0 12px 28px -8px rgba(70,184,80,.65);}
+.btn-green:hover{background:var(--cta-green-d);transform:translateY(-3px) scale(1.02);box-shadow:0 18px 40px -10px rgba(70,184,80,.75)}
+.btn-ambar{background:var(--ambar);color:#fff;padding:17px 32px;font-size:15px;
+  box-shadow:0 14px 34px -8px rgba(214,136,57,.7);}
+.btn-ambar:hover{background:var(--ambar-d);transform:translateY(-3px) scale(1.02);box-shadow:0 22px 48px -10px rgba(214,136,57,.8)}
+@media(max-width:768px){.btn-green,.btn-ambar{font-size:13px;padding:15px 16px}}
+.btn-pulse{animation:pulseAmber 2.2s ease-out infinite}
+@keyframes pulseAmber{0%{box-shadow:0 14px 34px -8px rgba(214,136,57,.7),0 0 0 0 rgba(214,136,57,.45)}70%,100%{box-shadow:0 14px 34px -8px rgba(214,136,57,.7),0 0 0 16px rgba(214,136,57,0)}}
+.btn-pulse-green{animation:pulseGreen 2.2s ease-out infinite}
+@keyframes pulseGreen{0%{box-shadow:0 12px 28px -8px rgba(70,184,80,.6),0 0 0 0 rgba(70,184,80,.45)}70%,100%{box-shadow:0 12px 28px -8px rgba(70,184,80,.6),0 0 0 14px rgba(70,184,80,0)}}
+
+/* ===== Animações de entrada ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal-left.in{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal-right.in{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(.88);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal-scale.in{opacity:1;transform:none}
+.stagger > *{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.stagger.in > *{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger>*{opacity:1!important;transform:none!important;transition:none}}
+
+/* ===== Barra de urgência (timer) ===== */
+.urgency-bar{
+  position:sticky;top:0;z-index:100;
+  background:var(--creme);color:var(--preto);
+  border-bottom:1px solid rgba(72,79,24,.12);
+  padding:8px 16px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--font-head);
+}
+.urgency-bar .clock{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#e23b2e;
+  display:grid;place-items:center;box-shadow:0 4px 12px -4px rgba(226,59,46,.6)}
+.urgency-text{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.u-label{color:var(--ambar);font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.u-timer{color:var(--preto);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.u-timer .sep{margin:0 5px}
+
+/* ===== HERO ===== */
+.hero{
+  background:
+    radial-gradient(900px 500px at 78% -8%, rgba(70,104,64,.55), transparent 60%),
+    radial-gradient(700px 600px at -5% 110%, rgba(56,62,18,.9), transparent 55%),
+    var(--oliva-dark);
+  color:var(--creme);position:relative;overflow:hidden;
+  padding:60px 0 40px;
+}
+.hero::after{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,253,232,.06) 1px,transparent 1px);
+  background-size:22px 22px;pointer-events:none;opacity:.5}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:2}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,253,232,.12);
+  border:1px solid rgba(255,253,232,.25);color:var(--creme);
+  padding:8px 16px;border-radius:40px;font-family:var(--font-head);font-weight:600;font-size:13px;
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:54px;color:var(--branco);letter-spacing:-.5px;font-weight:900}
+.hero h1 .hl{color:var(--neon);text-shadow:0 0 24px rgba(33,255,52,.35)}
+.hero p.sub{font-size:19px;color:var(--creme);opacity:.92;margin:22px 0 30px;max-width:540px;line-height:1.55}
+@media(max-width:900px){.hero p.sub{margin-left:auto;margin-right:auto}}
+@media(max-width:768px){.hero h1{font-size:36px}.hero p.sub{font-size:17px}}
+
+.hero-list{list-style:none;margin:0 0 32px;display:grid;gap:12px;max-width:520px}
+@media(max-width:900px){.hero-list{margin-left:auto;margin-right:auto;text-align:left}}
+.hero-list li{display:flex;align-items:flex-start;gap:11px;font-size:16px;color:var(--creme)}
+.hero-list .ck{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--cta-green);
+  display:grid;place-items:center;color:#fff;font-size:13px;margin-top:1px}
+
+.hero-trust{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap;font-size:14px;opacity:.9}
+@media(max-width:900px){.hero-trust{justify-content:center}}
+.hero-trust .stars{color:#FFC83D;letter-spacing:2px}
+
+/* mockup do produto */
+.mockup-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.mockup{
+  width:100%;max-width:430px;aspect-ratio:4/5;border-radius:20px;position:relative;
+  background:linear-gradient(160deg,#5a6320,#383E12);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,253,232,.12);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:30px;overflow:hidden;
+}
+.mockup .fryer{position:absolute;top:-20px;right:-30px;font-size:230px;opacity:.10;transform:rotate(-8deg)}
+.mockup .badge-500{position:absolute;top:26px;left:26px;background:var(--ambar);color:#fff;
+  font-family:var(--font-head);font-weight:800;font-size:13px;padding:9px 16px;border-radius:40px;
+  box-shadow:0 8px 20px -6px rgba(0,0,0,.4);letter-spacing:.5px}
+.mockup .m-kicker{font-family:var(--font-head);font-weight:600;color:var(--neon);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.mockup .m-title{font-family:var(--font-head);font-weight:900;color:#fff;font-size:42px;line-height:1.05;margin:8px 0 6px}
+.mockup .m-sub{color:var(--creme);opacity:.85;font-size:15px}
+.mockup .m-foot{margin-top:18px;border-top:1px solid rgba(255,253,232,.18);padding-top:14px;
+  display:flex;align-items:center;gap:10px;color:var(--creme);font-size:13px;opacity:.9}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* ===== Hero centralizado (igual ao print) ===== */
+.hero-center{max-width:680px;margin:0 auto;text-align:center}
+.hl-amber{color:var(--ambar)}
+.hero-center h1{font-size:34px;color:var(--branco);font-weight:800;letter-spacing:-.3px;line-height:1.25}
+@media(max-width:768px){.hero-center h1{font-size:26px}}
+.hero-center p.sub{font-size:20px;color:var(--creme);opacity:.95;margin:18px auto 28px;max-width:520px;
+  font-weight:600;font-family:var(--font-head)}
+@media(max-width:768px){.hero-center p.sub{font-size:17px}}
+
+/* ===== Carrossel ===== */
+.carousel{position:relative;width:100%;max-width:440px;margin:0 auto 30px;border-radius:14px;overflow:hidden;
+  box-shadow:0 22px 55px -22px rgba(0,0,0,.6)}
+.carousel-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.slide{flex:0 0 100%;aspect-ratio:4/5;background:#2b3010}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,253,232,.85);color:var(--oliva-dark);font-size:30px;line-height:1;
+  display:grid;place-items:center;font-family:var(--font-head);transition:background .2s,transform .2s;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.45);padding-bottom:3px}
+.car-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+.car-arrow.prev{left:12px}
+.car-arrow.next{right:12px}
+.car-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.car-dots button{width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;padding:0;
+  background:rgba(255,253,232,.55);transition:all .25s}
+.car-dots button.active{background:var(--ambar);width:24px;border-radius:6px}
+
+/* CTA + selo do hero */
+.hero-cta{width:100%;max-width:540px;margin:0 auto}
+.hero-badges{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:18px}
+.hero-badges .hb{display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--creme);font-size:15px;font-family:var(--font-head);font-weight:500}
+.hero-badges .ck-box{width:21px;height:21px;border-radius:5px;background:var(--cta-green);color:#fff;
+  display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.hero-badges .hb-ic{font-size:16px;flex:0 0 auto}
+
+/* ===== Depoimentos WhatsApp (seção 2) ===== */
+.wpp{background:var(--creme);color:var(--preto);padding-top:46px}
+.wpp .section-head{margin-bottom:34px}
+.wpp .section-head h2{color:var(--oliva-dark);font-size:30px;line-height:1.28}
+@media(max-width:768px){.wpp .section-head h2{font-size:24px}}
+.wpp .slide{background:#ece5dd}
+
+/* ===== Isso te parece familiar? (seção 3) ===== */
+.familiar{background:#6c724f;color:#fff;text-align:center}
+.familiar h2{color:#fff;font-size:30px;margin-bottom:28px}
+.familiar .warn-ic{width:140px;max-width:42%;height:auto;margin:0 auto 30px;display:block;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.familiar .pains{list-style:none;display:flex;flex-direction:column;gap:16px;width:fit-content;max-width:100%;
+  margin:0 auto 36px;text-align:left}
+.familiar .pains li{display:flex;align-items:center;gap:13px;font-family:var(--font-head);font-weight:600;
+  font-size:18px;color:#fff}
+.familiar .pains .xr{color:#ff5b5b;font-size:18px;font-weight:800;flex:0 0 auto}
+.familiar .fryer-ic{width:200px;max-width:58%;height:auto;margin:0 auto 26px;display:block;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.3))}
+.familiar .close-txt{max-width:470px;margin:0 auto;font-size:18px;line-height:1.6;color:#fff;opacity:.96}
+.familiar .close-txt strong{font-weight:800;color:var(--ambar)}
+@media(max-width:768px){.familiar h2{font-size:24px}.familiar .pains li{font-size:16px}.familiar .close-txt{font-size:16px}}
+
+/* ===== A solução (seção 4) ===== */
+.solucao{background:var(--creme);text-align:center}
+.solucao h2{color:var(--oliva-dark);font-size:30px;max-width:600px;margin:0 auto 34px;line-height:1.32}
+.solucao .mockup-img{width:100%;max-width:245px;height:auto;margin:0 auto 30px;display:block;
+  filter:drop-shadow(0 22px 38px rgba(20,30,5,.22))}
+.solucao .desc{max-width:520px;margin:0 auto;font-size:18px;line-height:1.65;color:var(--oliva-txt)}
+.solucao .desc strong{color:var(--oliva-dark);font-weight:700}
+@media(max-width:768px){.solucao h2{font-size:24px}.solucao .desc{font-size:16px}}
+
+/* ===== Autoridade / Chef (seção 5) ===== */
+.autoridade{background:#6c724f;color:#fff;text-align:center}
+.autoridade .eyebrow-line{font-family:var(--font-head);font-weight:600;font-size:16px;color:#fff;
+  max-width:520px;margin:0 auto 30px;line-height:1.45}
+.chef-card{max-width:420px;margin:0 auto;background:var(--creme);border-radius:22px;padding:20px;
+  box-shadow:0 26px 55px -22px rgba(0,0,0,.5);text-align:center}
+.chef-card .chef-photo{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:22px}
+.chef-card .chef-name{font-family:var(--font-head);font-weight:800;font-size:20px;color:var(--oliva-dark);
+  margin:0 6px 18px;line-height:1.3}
+.chef-card .chef-text p{color:var(--oliva-txt);font-size:16px;line-height:1.6;margin:0 6px 14px}
+.chef-card .chef-text p:last-child{margin-bottom:6px}
+@media(max-width:768px){.autoridade .eyebrow-line{font-size:15px}.chef-card .chef-name{font-size:18px}}
+
+/* ===== O que você vai preparar (seção 6) ===== */
+.preparar{background:var(--creme);text-align:center}
+.preparar h2{color:var(--oliva-dark);font-size:30px}
+.preparar .sub{color:var(--oliva-txt);font-size:17px;max-width:440px;margin:14px auto 0;line-height:1.5}
+.preparar .sub strong{color:var(--ambar);font-weight:700}
+.cat-list{display:flex;flex-direction:column;gap:24px;max-width:560px;margin:42px auto 0}
+.cat-card{background:var(--oliva-dark);border-radius:20px;padding:26px 20px;box-shadow:var(--shadow-card)}
+.cat-card .cat-ic{height:48px;width:auto;max-width:84px;margin:0 auto 12px;display:block}
+.cat-card .cat-title{color:#fff;font-family:var(--font-head);font-weight:700;font-size:19px;margin-bottom:20px;line-height:1.3}
+.recipes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.recipe{background:var(--creme);border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.recipe .r-img,.recipe .r-ph{width:100%;aspect-ratio:4/3;display:block}
+.recipe .r-img{object-fit:cover}
+.recipe .r-ph{display:grid;place-items:center;font-size:26px;color:#b3b389;
+  background:repeating-linear-gradient(45deg,#efe9cf,#efe9cf 10px,#e7e1c4 10px,#e7e1c4 20px)}
+.recipe .r-body{padding:11px 12px 13px;flex:1;display:flex;flex-direction:column}
+.recipe .r-name{font-family:var(--font-head);font-weight:700;font-size:12px;color:var(--oliva-dark);
+  text-transform:uppercase;line-height:1.25;letter-spacing:.2px;min-height:30px}
+.recipe .r-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin-top:auto;padding-top:9px;font-size:10px;color:var(--oliva-txt);align-items:center}
+.recipe .r-meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.preparar-more{margin-top:42px}
+.preparar-more h3{color:var(--ambar);font-size:26px;margin-bottom:14px}
+.preparar-more p{color:var(--oliva-txt);font-size:17px;max-width:480px;margin:0 auto 26px;line-height:1.6}
+.preparar-more p strong{color:var(--ambar);font-weight:700}
+@media(max-width:768px){.preparar h2{font-size:24px}.cat-card .cat-title{font-size:17px}.recipe .r-name{font-size:11px}}
+
+/* ===== Principais benefícios (seção 7) ===== */
+.beneficios{background:#6c724f;color:#fff;text-align:center}
+.beneficios h2{color:#fff;font-size:30px;letter-spacing:.5px;text-transform:uppercase;
+  max-width:640px;margin:0 auto 48px;line-height:1.32}
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:960px;margin:0 auto}
+@media(max-width:820px){.ben-grid{grid-template-columns:1fr;gap:36px;max-width:420px}}
+.ben{display:flex;flex-direction:column;align-items:center}
+.ben .ben-badge{width:78px;height:78px;border-radius:50%;background:var(--oliva-dark);
+  display:grid;place-items:center;margin-bottom:20px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.ben .ben-badge svg{width:40px;height:40px}
+.ben .ben-title{font-family:var(--font-head);font-weight:700;font-size:18px;color:#fff;margin-bottom:8px;line-height:1.3}
+.ben .ben-desc{font-size:15px;line-height:1.55;color:var(--creme);opacity:.92;max-width:285px}
+@media(max-width:768px){.beneficios h2{font-size:24px}}
+
+/* ===== Faixa de logos / números ===== */
+.stats-strip{background:var(--creme);border-bottom:1px solid rgba(72,79,24,.1)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding:38px 0}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:28px}}
+.stat .num{font-family:var(--font-head);font-weight:900;font-size:42px;color:var(--oliva-dark);line-height:1}
+.stat .num span{color:var(--ambar)}
+.stat .lbl{color:var(--oliva-txt);font-size:14px;margin-top:6px;font-weight:500}
+
+/* ===== Seção Problema (escura) ===== */
+.dark{background:var(--oliva-dark);color:var(--creme)}
+.dark .section-head h2{color:#fff}
+.section-head{text-align:center;max-width:760px;margin:0 auto 50px}
+.section-head .kick{font-family:var(--font-head);font-weight:700;color:var(--ambar);text-transform:uppercase;letter-spacing:1.5px;font-size:14px;margin-bottom:14px}
+.section-head h2{font-size:42px;letter-spacing:-.5px}
+.section-head p{margin-top:16px;font-size:18px;opacity:.9;line-height:1.6}
+@media(max-width:768px){.section-head h2{font-size:30px}.section-head p{font-size:16px}}
+
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:920px;margin:0 auto}
+@media(max-width:768px){.pain-grid{grid-template-columns:1fr}}
+.pain{display:flex;gap:14px;align-items:flex-start;background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,253,232,.12);border-radius:14px;padding:20px 22px}
+.pain .x{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:rgba(214,136,57,.22);
+  color:var(--ambar);display:grid;place-items:center;font-weight:800;margin-top:2px}
+.pain p{font-size:16px;color:var(--creme);opacity:.95}
+
+/* ===== Solução / O que é ===== */
+.solution-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:center}
+@media(max-width:900px){.solution-grid{grid-template-columns:1fr;gap:34px}}
+.solution-card{background:linear-gradient(160deg,var(--musgo),var(--oliva-deep));border-radius:22px;
+  padding:46px 40px;color:var(--creme);box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.solution-card .big{font-size:120px;position:absolute;right:-10px;bottom:-26px;opacity:.12}
+.solution-card h3{color:#fff;font-size:30px;margin-bottom:14px}
+.solution-card p{opacity:.92;font-size:16px;line-height:1.6}
+.solution h2{font-size:40px;letter-spacing:-.5px;margin-bottom:18px;color:var(--oliva-dark)}
+.solution p.lead{font-size:18px;color:var(--oliva-txt);line-height:1.65;margin-bottom:22px}
+@media(max-width:768px){.solution h2{font-size:30px}}
+
+/* ===== O que tem dentro (módulos) ===== */
+.modules{background:var(--creme-soft)}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.mod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mod-grid{grid-template-columns:1fr}}
+.mod{background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow-card);
+  border:1px solid rgba(72,79,24,.07);transition:transform .3s, box-shadow .3s;position:relative;overflow:hidden}
+.mod:hover{transform:translateY(-8px);box-shadow:0 26px 50px -20px rgba(20,30,5,.4)}
+.mod .ic{width:58px;height:58px;border-radius:16px;background:linear-gradient(150deg,var(--oliva-dark),var(--musgo));
+  display:grid;place-items:center;font-size:28px;margin-bottom:18px}
+.mod h4{font-size:21px;color:var(--oliva-dark);margin-bottom:8px}
+.mod p{color:var(--oliva-txt);font-size:15px;line-height:1.55}
+.mod .tag{position:absolute;top:18px;right:18px;font-family:var(--font-head);font-weight:700;font-size:12px;color:var(--ambar)}
+
+/* ===== Bônus (seção 8) ===== */
+.bonus{background:var(--creme);text-align:center}
+.bonus h2{color:var(--oliva-dark);font-size:30px;margin-bottom:42px;line-height:1.3}
+.bonus h2 .hl-amber{color:var(--ambar)}
+.bonus h2 .hl-green{color:#46b850}
+.bonus .bonus-sub{color:var(--oliva-txt);font-size:17px;max-width:470px;margin:0 auto 42px;line-height:1.5}
+.bonus-grid{display:flex;flex-direction:column;gap:24px;max-width:440px;margin:0 auto}
+.bonus-card{background:var(--oliva-dark);border-radius:20px;box-shadow:var(--shadow-card);padding:30px 24px 0}
+.bonus-card .bonus-img{display:block;margin:0 auto;max-width:58%;height:auto;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.bonus-card .bonus-body{padding:18px 0 28px}
+.bonus-card .bonus-num{font-family:var(--font-head);font-weight:700;font-style:italic;color:#aacb8c;font-size:18px;margin-bottom:10px}
+.bonus-card .bonus-name{font-family:var(--font-head);font-weight:800;font-style:italic;text-transform:uppercase;color:#fff;font-size:20px;line-height:1.3;margin-bottom:16px}
+.bonus-card .bonus-price{font-family:var(--font-head);font-weight:700;color:var(--creme);font-size:15px}
+.bonus-card .bonus-price s{opacity:.75;color:#ffb0b0;font-weight:400}
+.bonus-card .bonus-price strong{color:#46b850}
+.bonus-extra{max-width:470px;margin:36px auto 0}
+.bonus-extra .be-surprise{font-family:var(--font-head);font-weight:700;color:#3aa043;font-size:18px;margin-bottom:14px;line-height:1.45}
+.bonus-extra .be-surprise span{color:var(--oliva-txt);font-weight:400;font-size:15px}
+.bonus-extra .be-total{font-family:var(--font-head);font-weight:700;color:var(--preto);font-size:18px}
+.bonus-extra .be-total strong{color:#3aa043}
+@media(max-width:768px){.bonus h2{font-size:24px}.bonus-card .bonus-name{font-size:18px}}
+
+/* ===== Prova social Facebook — marquee contínuo (seção 9) ===== */
+.fbprova{background:#6c724f;color:#fff}
+.fbprova .fb-head{text-align:center;max-width:640px;margin:0 auto 40px}
+.fbprova .fb-head h2{color:#fff;font-size:22px;line-height:1.35;margin-bottom:18px}
+.fbprova .fb-head p{color:var(--creme);opacity:.92;font-size:16px;margin-top:12px;line-height:1.5}
+.fb-marquee-wrap{overflow:hidden;width:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.fb-marquee{display:flex;align-items:flex-start;width:max-content;animation:fbscroll 24s linear infinite}
+@keyframes fbscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fb-card{flex:0 0 auto;width:285px;margin-right:18px;border-radius:14px;overflow:hidden;
+  background:#fff;box-shadow:0 16px 32px -16px rgba(0,0,0,.45)}
+.fb-card img{width:100%;height:auto;display:block}
+@media(max-width:768px){.fb-card{width:248px;margin-right:14px}.fbprova .fb-head h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.fb-marquee{animation:none}}
+
+/* ===== Depoimentos ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+.testi{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-card);
+  border:1px solid rgba(72,79,24,.07)}
+.testi .stars{color:#FFC83D;letter-spacing:2px;font-size:16px;margin-bottom:12px}
+.testi p{font-size:15px;color:var(--preto);line-height:1.6;margin-bottom:18px}
+.testi .who{display:flex;align-items:center;gap:12px}
+.testi .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,var(--ambar),var(--cta-green));
+  display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:18px}
+.testi .who strong{font-family:var(--font-head);font-size:15px;color:var(--oliva-dark)}
+.testi .who span{font-size:13px;color:var(--oliva-txt);display:block}
+
+/* ===== Oferta principal (seção 10) ===== */
+.offer{background:#6c724f;text-align:center}
+.oferta-card{max-width:430px;margin:0 auto;background:var(--creme);border-radius:24px;
+  padding:30px 30px 32px;box-shadow:0 32px 70px -28px rgba(0,0,0,.55)}
+.oferta-card .oferta-mockup{width:100%;max-width:330px;margin:0 auto 20px;display:block;
+  filter:drop-shadow(0 16px 26px rgba(20,30,5,.22))}
+.oferta-card h3{color:#46b850;font-size:23px;font-weight:800;line-height:1.32;margin-bottom:22px}
+.oferta-list{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:24px}
+.oferta-list li{font-size:16px;color:var(--preto);font-family:var(--font-head);font-weight:500}
+.oferta-list li b{color:#46b850;font-weight:800;margin-right:7px}
+.oferta-divider{border:0;border-top:1px solid rgba(72,79,24,.18);margin:0 0 20px}
+.oferta-de{font-family:var(--font-head);font-weight:700;color:var(--preto);font-size:18px;margin-bottom:4px}
+.oferta-de s{text-decoration-color:#d6453b}
+.oferta-price{font-family:var(--font-head);font-weight:900;color:#46b850;font-size:46px;line-height:1.12;margin-bottom:8px}
+.oferta-avista{font-family:var(--font-head);font-weight:600;color:var(--preto);font-size:18px;margin-bottom:24px}
+.oferta-card .btn-ambar{width:100%}
+.oferta-validade{color:var(--ambar);font-family:var(--font-head);font-weight:700;font-size:13px;margin-top:18px;letter-spacing:.3px}
+.oferta-email{color:#fff;font-family:var(--font-head);font-weight:700;font-size:15px;margin-top:26px;letter-spacing:.5px}
+@media(max-width:768px){.oferta-card h3{font-size:20px}.oferta-price{font-size:40px}.oferta-card{padding:26px 22px 28px}}
+
+/* ===== Garantia (seção 11) ===== */
+.guarantee{background:var(--creme);text-align:center}
+.guarantee .seal{width:200px;height:auto;margin:0 auto 22px;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+.guarantee h3{font-size:27px;color:var(--oliva-dark);margin-bottom:16px;line-height:1.3}
+.guarantee .g-text{color:var(--oliva-txt);font-size:17px;line-height:1.6;max-width:430px;margin:0 auto 34px}
+.g-pills{display:flex;flex-direction:column;gap:14px;max-width:380px;margin:0 auto}
+.g-pill{display:flex;align-items:center;gap:12px;background:transparent;border:2.5px solid rgba(72,79,24,.5);
+  border-radius:40px;padding:13px 24px;font-family:var(--font-head);font-weight:500;color:var(--oliva-dark);font-size:16px}
+.g-pill svg{flex:0 0 20px;width:20px;height:20px;color:var(--oliva-dark)}
+.g-contact{margin-top:34px;color:var(--oliva-dark);font-family:var(--font-head);font-size:15px;line-height:2.1}
+.g-contact a{color:var(--oliva-dark);font-weight:700;text-decoration:underline}
+.g-contact .ig{display:inline-flex;vertical-align:middle;margin-left:5px;color:var(--oliva-dark)}
+
+/* ===== FAQ + rodapé (seção 12) ===== */
+.faq{background:#6c724f;color:#fff}
+.faq h2{color:#fff;text-align:center;font-size:30px;letter-spacing:1px;text-transform:uppercase;margin-bottom:32px}
+.faq-wrap{max-width:680px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.22)}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:19px 4px;
+  font-family:var(--font-head);font-weight:500;font-size:17px;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .pm{flex:0 0 auto;color:#fff;display:inline-flex;transition:transform .3s}
+.faq-item.open .faq-q .pm{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--creme);opacity:.92;font-size:15px;line-height:1.6}
+.faq-a div{padding:0 4px 19px}
+.faq-cta{text-align:center;margin-top:42px}
+.faq-cta .btn-green{width:100%;max-width:440px}
+.faq-cta .vagas{margin-top:16px;font-family:var(--font-head);font-weight:700;color:var(--creme);font-size:14px}
+.faq-cta .vagas b{color:#e8693a}
+.faq-cta .vagas-inner{display:inline-block;animation:vagasPulse 1.6s ease-in-out infinite}
+@keyframes vagasPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.site-footer{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:30px;text-align:center}
+.site-footer p{color:var(--creme);opacity:.85;font-size:14px;line-height:1.6;font-family:var(--font-head);font-weight:600}
+.site-footer .links{margin-top:14px}
+.site-footer .links a{color:var(--creme);text-decoration:underline;font-size:13px;opacity:.85}
+@media(max-width:768px){.guarantee h3{font-size:23px}.faq h2{font-size:24px}.faq-q{font-size:16px}}
+
+/* ===== Notificação de prova social ===== */
+.sp-toast{
+  position:fixed;left:18px;bottom:18px;z-index:200;
+  display:flex;align-items:center;gap:9px;
+  background:#fff;border-radius:14px;padding:9px 14px;
+  box-shadow:0 12px 30px -12px rgba(20,30,5,.32);
+  border:1px solid rgba(72,79,24,.08);
+  max-width:215px;font-family:var(--font-body);
+  transform:translateX(-130%);opacity:0;
+  transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .55s;
+  pointer-events:none;
+}
+.sp-toast.show{transform:translateX(0);opacity:1}
+.sp-toast .sp-body{font-size:12px;line-height:1.35;color:var(--oliva-txt)}
+.sp-toast .sp-name{font-weight:700;color:var(--oliva-dark)}
+.sp-toast .sp-body strong{font-weight:600;color:var(--oliva-dark)}
+.sp-toast .sp-ic{flex:0 0 auto;width:23px;height:23px;border-radius:50%;
+  background:rgba(70,184,80,.15);color:var(--cta-green);
+  display:grid;place-items:center;font-size:13px;font-weight:800}
+@media(max-width:768px){.sp-toast{left:12px;bottom:16px;max-width:200px}}
+@media(prefers-reduced-motion:reduce){.sp-toast{transition:opacity .4s}}
+
+/* ===== Rolagem para o card de oferta (compensa a barra de contagem) ===== */
+#oferta{scroll-margin-top:78px}
+
+  align-items:center;justify-content:space-between;gap:12px;
+  background:var(--creme);box-shadow:0 -8px 26px -8px rgba(0,0,0,.4);
+  padding:10px 14px;border-top:1px solid rgba(72,79,24,.16);
+  transform:translateY(120%);transition:transform .35s ease}
+  font-size:14px;padding:13px 22px;border-radius:40px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;
+  box-shadow:0 8px 20px -6px rgba(214,136,57,.6);animation:pulseAmber 2.2s ease-out infinite}
+@media(max-width:768px){@media(prefers-reduced-motion:reduce){
+
+
+</style>
+
+<style id="fotos-v2">
+.antesdepois{background:#6c724f;color:var(--creme);text-align:center;border-top:1px solid rgba(255,253,232,.10)}
+.antesdepois .section-head{margin-bottom:34px}
+.antesdepois .section-head h2{color:#fff;font-size:30px}
+.antesdepois .kick{font-family:var(--font-head);font-weight:700;color:var(--ambar);text-transform:uppercase;letter-spacing:1.4px;font-size:13px;display:block;margin-bottom:12px}
+.ad2-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:820px;margin:0 auto}
+@media(max-width:680px){.ad2-grid{grid-template-columns:1fr;gap:22px;max-width:400px}}
+.ad2-col{margin:0}
+.ad2-col img{width:100%;border-radius:16px;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.ad2-col figcaption{margin-top:13px;font-size:15px;line-height:1.5;color:var(--creme);opacity:.95}
+.ad2-tag{display:inline-block;font-family:var(--font-head);font-weight:800;font-size:12px;letter-spacing:1px;padding:4px 13px;border-radius:30px;margin-bottom:9px}
+.ad2-antes{background:rgba(255,91,91,.16);color:#ff9090}
+.ad2-depois{background:rgba(70,184,80,.20);color:#84e08d}
+.ad-hero-img{width:100%;max-width:560px;margin:4px auto 22px;display:block;border-radius:18px;box-shadow:0 22px 50px -22px rgba(20,30,5,.4)}
+.gps{background:var(--creme-soft);text-align:center;border-top:1px solid rgba(72,79,24,.08)}
+.gps .kick{font-family:var(--font-head);font-weight:700;color:var(--ambar);text-transform:uppercase;letter-spacing:1.4px;font-size:13px;display:block;margin-bottom:12px}
+.gps h2{color:var(--oliva-dark);font-size:30px;max-width:600px;margin:0 auto 12px}
+.gps .gps-sub{color:var(--oliva-txt);font-size:17px;max-width:500px;margin:0 auto 28px;line-height:1.55}
+.gps-img{width:100%;max-width:520px;margin:0 auto;display:block;border-radius:18px;box-shadow:0 20px 46px -22px rgba(20,30,5,.28)}
+@media(max-width:768px){.gps h2,.antesdepois .section-head h2{font-size:24px}}
+.auth-reinforce{width:100%;max-width:420px;margin:28px auto 0;display:block;border-radius:18px;box-shadow:0 22px 50px -22px rgba(0,0,0,.5)}
+.auth-cap{margin:14px auto 0;max-width:420px;color:#fff;opacity:.9;font-size:14px;font-family:var(--font-head);font-weight:500}
+.bonus-grid-v2{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+@media(max-width:680px){.bonus-grid-v2{grid-template-columns:1fr;max-width:380px}}
+.bonus-grid-v2 .bcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card);border:1px solid rgba(72,79,24,.08);display:flex;flex-direction:column}
+.bonus-grid-v2 .bcard img{width:100%;display:block}
+.bonus-grid-v2 .bfoot{padding:12px 14px 15px;text-align:center;margin-top:auto}
+.bonus-grid-v2 .bnum{font-family:var(--font-head);font-weight:800;font-style:italic;color:var(--ambar);font-size:13px;display:block;margin-bottom:3px}
+.bonus-grid-v2 .bprice{font-family:var(--font-head);font-weight:700;color:var(--oliva-dark);font-size:14px}
+.bonus-grid-v2 .bprice s{color:#c98b8b;font-weight:400;margin-right:5px}
+.bonus-grid-v2 .bprice strong{color:#3aa043}
+.bonus-grid-v2 .bcard.last{grid-column:1 / -1;max-width:368px;margin:0 auto;width:100%}
+@media(max-width:680px){.bonus-grid-v2 .bcard.last{grid-column:auto;max-width:none}}
+</style>
+
+<style id="leque">
+.leque{background:var(--creme);text-align:center}
+.leque h2{color:var(--oliva-dark);font-size:30px;margin-bottom:12px;line-height:1.3}
+.leque h2 .hl-amber{color:var(--ambar)}
+@media(max-width:768px){.leque h2{font-size:24px}}
+.leque .leque-sub{color:var(--oliva-txt);font-size:17px;max-width:520px;margin:0 auto 34px;line-height:1.5}
+.leque-core{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;max-width:760px;margin:0 auto 34px;background:linear-gradient(160deg,#fff,#fbf8ea);border:1px solid rgba(72,79,24,.12);border-radius:20px;padding:22px;box-shadow:0 20px 46px -24px rgba(20,30,5,.3);text-align:left}
+@media(max-width:720px){.leque-core{grid-template-columns:1fr;text-align:center;gap:16px}}
+.leque-core img{width:100%;border-radius:14px;display:block}
+.leque-core .core-tag{display:inline-block;background:var(--oliva-dark);color:#fff;font-family:var(--font-head);font-weight:800;font-size:11px;letter-spacing:1.2px;padding:5px 12px;border-radius:30px;margin-bottom:10px}
+.leque-core h3{color:var(--oliva-dark);font-size:21px;line-height:1.25;margin-bottom:10px}
+.leque-core h3 span{color:var(--ambar)}
+.leque-core p{color:var(--oliva-txt);font-size:15px;line-height:1.55}
+.leque-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:0 auto}
+@media(max-width:820px){.leque-grid{grid-template-columns:repeat(2,1fr);max-width:560px}}
+@media(max-width:520px){.leque-grid{grid-template-columns:1fr;max-width:360px}}
+.lcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(20,30,5,.4);border:1px solid rgba(72,79,24,.08);display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s}
+.lcard:hover{transform:translateY(-6px) rotate(0deg)!important;box-shadow:0 26px 50px -20px rgba(20,30,5,.5);z-index:5}
+.lcard .limg img{width:100%;display:block}
+.lcard .lbody{padding:14px 15px 16px;text-align:left;display:flex;flex-direction:column;gap:6px;flex:1}
+.lcard .lrole{font-family:var(--font-head);font-weight:800;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#3aa043}
+.lcard .lname{font-family:var(--font-head);font-weight:800;color:var(--oliva-dark);font-size:16px;line-height:1.25}
+.lcard .ltext{color:var(--oliva-txt);font-size:13.5px;line-height:1.45}
+.lcard .lincl{margin-top:auto;font-family:var(--font-head);font-weight:800;font-size:12.5px;color:#3aa043;padding-top:4px}
+@media(min-width:821px){
+ .leque-grid .lcard:nth-child(1){transform:rotate(-2deg)}
+ .leque-grid .lcard:nth-child(2){transform:rotate(1.4deg) translateY(-8px)}
+ .leque-grid .lcard:nth-child(3){transform:rotate(-1.2deg)}
+ .leque-grid .lcard:nth-child(4){transform:rotate(1.6deg)}
+ .leque-grid .lcard:nth-child(5){transform:rotate(-1.6deg) translateY(-6px)}
+}
+.leque-cta{margin-top:32px}
+.leque-cta .btn-green{width:100%;max-width:460px}
+</style>
+<style id="sp-when">
+.sp-toast .sp-body{display:flex;flex-direction:column}
+.sp-toast .sp-when{display:inline-flex;align-items:center;gap:6px;margin-top:3px;font-family:var(--font-head);font-size:11px;font-weight:700;color:#3aa043;letter-spacing:.2px}
+.sp-toast .sp-dot{width:7px;height:7px;border-radius:50%;background:#46b850;animation:spBlink 1.15s ease-in-out infinite}
+@keyframes spBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(70,184,80,.55)}50%{opacity:.35;box-shadow:0 0 0 5px rgba(70,184,80,0)}}
+@media(prefers-reduced-motion:reduce){.sp-toast .sp-dot{animation:none}}
+</style>
+
+<style id="hero-transp">
+.hero-tp{position:relative;overflow:hidden;padding:26px 0 30px;background:radial-gradient(680px 520px at 50% 42%,rgba(214,136,57,.16),transparent 62%),var(--oliva-deep)}
+.hero-bg{position:absolute;inset:-40px 0;z-index:0;opacity:.5;display:flex;flex-direction:column;gap:12px;justify-content:center;pointer-events:none}
+.hero-bg .bg-row{display:flex;gap:12px;width:max-content}
+.hero-bg .cell{width:200px;height:150px;border-radius:12px;background-size:cover;background-position:center;flex:none}
+.bgi1{background-image:url(assets/bg-receta-3.webp)}
+.bgi2{background-image:url(assets/bg-receta-45.webp)}
+.bgi3{background-image:url(assets/bg-receta-94.webp)}
+.bgi4{background-image:url(assets/bg-receta-109.webp)}
+.bgi5{background-image:url(assets/bg-receta-172.webp)}
+.bgi6{background-image:url(assets/bg-receta-182.webp)}
+.bgi7{background-image:url(assets/bg-receta-193.webp)}
+.bgi8{background-image:url(assets/bg-receta-144.webp)}
+.hero-bg .r1{animation:heroL 70s linear infinite}
+.hero-bg .r2{animation:heroR 84s linear infinite}
+.hero-bg .r3{animation:heroL 96s linear infinite}
+@keyframes heroL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes heroR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.hero-bg .r1,.hero-bg .r2,.hero-bg .r3{animation:none}}
+.hero-tp::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(700px 520px at 50% 42%,rgba(20,22,8,.35),rgba(18,20,7,.82) 78%),linear-gradient(180deg,rgba(18,20,7,.72),rgba(14,16,6,.86));pointer-events:none}
+.hero-tp>.container{position:relative;z-index:2}
+.hs-wrap{max-width:820px;margin:0 auto;text-align:center}
+.hero-tp .hero-badge-apppdf{display:inline-flex;align-items:center;gap:7px;background:rgba(255,253,232,.12);border:1px solid rgba(255,253,232,.26);color:var(--creme);padding:6px 13px;border-radius:40px;font-family:var(--font-head);font-weight:700;font-size:11px;margin:16px 0 4px}
+.hero-tp .hero-badge-apppdf b{color:var(--cta-green);font-weight:800}
+.hero-tp h1{color:#fff;font-size:38px;font-weight:900;letter-spacing:-.5px;line-height:1.14;max-width:640px;margin:0 auto;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero-tp h1 .hl-amber{color:var(--ambar)}
+@media(max-width:768px){.hero-tp h1{font-size:28px}}
+.hero-tp p.sub{color:var(--creme)!important;font-size:18px;font-weight:600;font-family:var(--font-head);margin:12px auto 8px;max-width:520px;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero-tp .hl-amber{color:var(--ambar)}
+.hs-img{width:100%;max-width:600px;margin:0 auto 14px;display:block;filter:drop-shadow(0 24px 42px rgba(0,0,0,.5))}
+.hero-tp .hero-cta.btn-green{font-size:16px;padding:18px 34px;display:inline-flex;max-width:540px;width:100%}
+.hero-tp .hero-badges{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-tp .hero-badges .hb{display:flex;align-items:center;gap:9px;color:var(--creme);font-size:15px;font-family:var(--font-head);font-weight:500}
+.hero-tp .hero-badges .ck-box{width:21px;height:21px;border-radius:5px;background:var(--cta-green);color:#fff;display:grid;place-items:center;font-size:13px}
+</style>
+<style id="marca">
+.marca{position:relative;display:inline-block;font-weight:800;color:inherit;padding-bottom:1px;white-space:nowrap}
+.marca::after{content:"";position:absolute;left:-1%;right:-1%;bottom:-4px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'%3E%3Cpath d='M4,8 C55,2 150,2 196,7' fill='none' stroke='%23D68839' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+</style>
+
+
+
+
+<style>/* Conteúdo próprio nos mesmos espaços do original. */
+.hero-tp .pack-mock{position:relative;aspect-ratio:800/999;isolation:isolate}
+.pack-mock img{position:absolute;display:block;border:1px solid #ded7b75e;border-radius:6px;box-shadow:0 15px 26px #0006;object-fit:cover}
+.pm-main{top:18%;left:25%;width:50%;height:auto;z-index:3;transform:rotate(-2deg)}
+.pm-b{width:33%;height:23%;z-index:2}.pm-1{left:3%;top:23%;transform:rotate(-13deg)}.pm-2{right:3%;top:22%;transform:rotate(12deg)}.pm-3{left:4%;top:48%;transform:rotate(-10deg)}.pm-4{right:5%;top:48%;transform:rotate(12deg)}.pm-5{left:22%;top:63%;transform:rotate(-11deg)}.pm-6{right:20%;top:63%;transform:rotate(9deg)}
+.reveal,.reveal-scale,.stagger>*,.reveal-left,.reveal-right{opacity:1!important;transform:none}
+.carousel-track,.fb-marquee,.ad-track{transform:none}
+.urgency-bar #timer{font-size:17px}.sp-toast{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><script src="original-layout.js" defer></script><style>
+.opiniones .opinion-aviso{font-size:13px;color:#525736;margin:6px auto 0}
+.opiniones .slide{min-width:0;background:#f4efe5}
+.opinion-chat{height:100%;width:100%;margin:0;display:flex;flex-direction:column;background:#efe9dd;text-align:left;color:#202120;font-family:Roboto,Arial,sans-serif}
+.opinion-header{min-height:58px;display:flex;align-items:center;gap:10px;background:#f3f0e8;padding:8px 18px}
+.opinion-back{font:25px/1 Arial,sans-serif}.opinion-icon{display:grid;place-items:center;flex:0 0 33px;height:33px;border-radius:50%;background:#d9e9d7;color:#355638;font-weight:700}
+.opinion-header strong,.opinion-header small{display:block}.opinion-header strong{font-size:14px}.opinion-header small{font-size:10px;color:#4a4d47;line-height:1.3}
+.opinion-conversacion{flex:1;min-height:0;display:flex;align-items:flex-start;flex-direction:column;gap:5px;padding:9px 16px 10px;justify-content:flex-end;background-color:#ece6d8;background-image:radial-gradient(ellipse at 28% 35%,transparent 0 9px,#d6ccba60 10px,transparent 11px),radial-gradient(ellipse at 70% 80%,transparent 0 12px,#d6ccba60 13px,transparent 14px);background-size:47px 47px}
+.opiniones .opinion-conversacion img{width:68%;height:auto;min-height:0;max-height:78%;flex:0 1 auto;object-fit:cover;object-position:center;aspect-ratio:4/5;border-radius:13px}
+.opinion-conversacion blockquote{margin:0;max-width:88%;padding:8px 9px;background:#fff;border-radius:10px;font-size:clamp(12px,2.8vw,15px);line-height:1.38;box-shadow:0 1px 1px #24190825}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1179492901263203');
+fbq('track', 'PageView');
+</script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1179492901263203&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+
+
+
+<div class="urgency-bar">
+  <span class="clock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+  <span class="urgency-text">
+    <span class="u-label" id="timer-label">Temporizador</span>
+    <span class="u-timer" id="timer" role="timer" aria-labelledby="timer-label" aria-live="off">10:00</span>
+  </span>
+</div>
+
+
+<header class="hero hero-tp">
+  <div class="hero-bg" aria-hidden="true"><div class="bg-row r1"><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div></div><div class="bg-row r2"><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div></div><div class="bg-row r3"><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div><div class="cell bgi7"></div><div class="cell bgi8"></div><div class="cell bgi1"></div><div class="cell bgi2"></div><div class="cell bgi3"></div><div class="cell bgi4"></div><div class="cell bgi5"></div><div class="cell bgi6"></div><div class="cell bgi7"></div></div></div>
+  <div class="container">
+    <div class="hs-wrap">
+      <h1 class="reveal">200 recetas para preparar <span class="hl-amber">comidas deliciosas</span> con tu freidora de aire</h1>
+      <p class="sub reveal">Comida casera para tu familia, <span class="hl-amber">sin complicaciones</span></p>
+
+      <div class="hs-img reveal-scale pack-mock" role="img" aria-label="Portada del recetario y sus bonos ilustrados"><img class="pm-b pm-1" src="assets/modulo-1.webp" alt="" decoding="async" loading="eager" fetchpriority="low"><img class="pm-b pm-2" src="assets/modulo-2.webp" alt="" decoding="async" loading="eager" fetchpriority="low"><img class="pm-b pm-3" src="assets/modulo-3.webp" alt="" decoding="async" loading="eager" fetchpriority="low"><img class="pm-b pm-4" src="assets/modulo-4.webp" alt="" decoding="async" loading="eager" fetchpriority="low"><img class="pm-main" src="assets/portada.webp" alt="" fetchpriority="high" decoding="async"><img class="pm-b pm-5" src="assets/modulo-5.webp" alt="" decoding="async" loading="eager" fetchpriority="low"><img class="pm-b pm-6" src="assets/modulo-6.webp" alt="" decoding="async" loading="eager" fetchpriority="low"></div><a href="#oferta" class="btn btn-green btn-pulse-green hero-cta reveal">Quiero mis 200 recetas ahora →</a>
+      <div class="hero-badges reveal">
+        <div class="hb"><span class="ck-box">✓</span> Acceso enviado por correo</div>
+        <div class="hb"><span class="hb-ic">🔒</span> Pago en Hotmart</div>
+        <div class="hb"><span class="hb-ic">🛡️</span> Descarga en PDF</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+
+<section class="section wpp opiniones" aria-labelledby="opinion-titulo">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="opinion-titulo">Mira lo que dicen del recetario 👇</h2>
+      <p class="opinion-aviso">Comentarios sobre la edición original en portugués, traducidos al español.</p>
+    </div>
+    <div class="carousel js-carousel reveal-scale" style="max-width:420px">
+      <div class="carousel-track">
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">B</span><div><strong>Beatriz</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-0.webp" alt="Brownie en la freidora de aire" loading="lazy" decoding="async"><blockquote>¡Increíble! Por fin le estoy dando buen uso a mi freidora de aire. Me encantan las recetas 🥰 🌹</blockquote></div>
+        </figure></div>
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">A</span><div><strong>Ana Carolina</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-1.webp" alt="Pizza en la freidora de aire" loading="lazy" decoding="async"><blockquote>Ya probé la primera receta y me quedó maravillosa. Estuvo lista en 12 minutos. ¡Me encantó! 😍</blockquote></div>
+        </figure></div>
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">J</span><div><strong>Joanna</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-2.webp" alt="Panecillos de papa en la freidora de aire" loading="lazy" decoding="async"><blockquote>Esta mañana hice estos panecillos de papa en la freidora de aire y tenía que enseñártelos. ¡Quedaron perfectos! 🥹 ¡Me encantaron las recetas!</blockquote></div>
+        </figure></div>
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">F</span><div><strong>Flavia</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-3.webp" alt="Pan de queso en la freidora de aire" loading="lazy" decoding="async"><blockquote>Ya hice el pan de queso y me quedó muy rico. Mañana voy a probar otra receta. ¡Muchas gracias, chef Clara! 🥰</blockquote></div>
+        </figure></div>
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">S</span><div><strong>Sabrina</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-4.webp" alt="Gratinado en la freidora de aire" loading="lazy" decoding="async"><blockquote>¡Me encantó la receta! Fue superfácil de preparar y quedó deliciosa. Ya quiero volver a hacerla, jajaja.</blockquote></div>
+        </figure></div>
+        <div class="slide"><figure class="opinion-chat">
+          <div class="opinion-header"><span class="opinion-back" aria-hidden="true">‹</span><span class="opinion-icon" aria-hidden="true">A</span><div><strong>Ana Maria</strong></div></div>
+          <div class="opinion-conversacion"><img src="assets/foto-depoimento-5.webp" alt="Flan en la freidora de aire" loading="lazy" decoding="async"><blockquote>¡Qué receta tan maravillosa! Quedó buenísimo. Nunca imaginé que podría hacer un flan en mi freidora de aire 😂.</blockquote></div>
+        </figure></div>
+      </div>
+      <button type="button" class="car-arrow prev" aria-label="Testimonio anterior">‹</button>
+      <button type="button" class="car-arrow next" aria-label="Testimonio siguiente">›</button>
+      <div class="car-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section familiar">
+  <div class="container">
+    <h2 class="reveal">¿Te suena familiar?</h2>
+    <img class="warn-ic reveal-scale" src="assets/decor-5ffacf8d72.webp" alt="Atención" loading="lazy" decoding="async">
+    <ul class="pains stagger">
+      <li><span class="xr">✕</span> Gasto demasiado pidiendo comida.</li>
+      <li><span class="xr">✕</span> Casi no uso mi freidora de aire.</li>
+      <li><span class="xr">✕</span> Siempre termino cocinando lo mismo.</li>
+    </ul>
+    <img class="fryer-ic reveal-scale" src="assets/decor-6a0e221c4e.webp" alt="Freidora de aire" loading="lazy" decoding="async">
+    <p class="close-txt reveal">Tu freidora de aire puede hacer <strong>MUCHO MÁS</strong> de lo que imaginas.</p>
+  </div>
+</section>
+
+<section class="section appdemo">
+  <div class="container">
+    <h2 class="reveal">💡 La solución es más sencilla de lo que imaginas…</h2>
+    <p class="ad-sub">Un recetario con <span class="marca">200 recetas para freidora de aire</span> y seis bonos para organizar tus comidas. Consúltalo en tu celular o computadora y descárgalo en PDF desde el área de miembros.</p>
+  </div>
+  <div class="wpp muestras-en-app" aria-labelledby="titulo-muestras" style="padding-top:24px;background:transparent">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="titulo-muestras">Mira lo que incluye tu recetario 👇</h2>
+    </div>
+    <div class="carousel js-carousel reveal-scale" style="max-width:420px">
+      <div class="carousel-track">
+        <div class="slide"><img src="assets/interior-0.webp" alt="Página de muestra. Recetario principal: Rollitos de pollo y espinaca" loading="lazy" width="600" height="750" decoding="async"></div>
+        <div class="slide"><img src="assets/interior-1.webp" alt="Página de muestra. Menú mensual: Semana 1" loading="lazy" width="600" height="750" decoding="async"></div>
+        <div class="slide"><img src="assets/interior-2.webp" alt="Página de muestra. Condimentos y marinadas: Naranja y jengibre" loading="lazy" width="600" height="750" decoding="async"></div>
+        <div class="slide"><img src="assets/interior-3.webp" alt="Página de muestra. 30 salsas caseras: Crema de aguacate y lima" loading="lazy" width="600" height="750" decoding="async"></div>
+        <div class="slide"><img src="assets/interior-4.webp" alt="Página de muestra. 20 jugos y bebidas: Piña, hierbabuena y lima" loading="lazy" width="600" height="750" decoding="async"></div>
+        <div class="slide"><img src="assets/interior-5.webp" alt="Página de muestra. Guía de limpieza: Después de cocinar" loading="lazy" width="600" height="750" decoding="async"></div>
+      <div class="slide"><img src="assets/interior-6.webp" alt="Página de muestra. Lista de compras: Frescos y proteínas" loading="lazy" width="600" height="750" decoding="async"></div>
+        </div>
+      <button class="car-arrow prev" aria-label="Imagen anterior">‹</button>
+      <button class="car-arrow next" aria-label="Imagen siguiente">›</button>
+      <div class="car-dots"></div>
+    </div>
+  </div>
+</div>
+    <div class="container">
+    <div class="ad-access">
+      <span class="ad-ac"><b>📱</b> En el celular</span>
+      <span class="ad-ac"><b>💻</b> En la computadora</span>
+      <span class="ad-ac"><b>📄</b> Descarga en PDF</span>
+      <span class="ad-ac"><b>📲</b> Área de miembros</span>
+
+    </div>
+  </div>
+</section>
+
+<section class="section autoridade">
+  <div class="container">
+    <div class="chef-card reveal-scale">
+      <h3 class="chef-name">María Martínez · Chef y creadora del Recetario Air Fryer</h3>
+      <img class="chef-photo" src="assets/personaje-freidora.webp" alt="Cocinera con una cesta de la freidora de aire" loading="lazy" decoding="async">
+      <div class="chef-text">
+        <p>En los días ocupados, tener ideas a mano hace más fácil decidir qué cocinar.</p>
+        <p>Por eso reunimos <b>200 recetas</b> y seis bonos para aprovechar mejor tu freidora de aire.</p>
+        <p>Del desayuno al postre, cada receta del libro explica qué necesitas, cuánto tiempo toma y cómo prepararla.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section preparar">
+  <div class="container">
+    <h2 class="reveal">👑 ¿Qué vas a preparar?</h2>
+    <p class="sub reveal">Del desayuno al postre: <strong>200 recetas completas</strong></p>
+
+    <div class="cat-list">
+
+
+      <div class="cat-card reveal-scale">
+        <img class="cat-ic" src="assets/decor-e886686b94.png" alt="" loading="lazy" decoding="async">
+        <h3 class="cat-title">Aperitivos rápidos y crujientes</h3>
+        <div class="recipes">
+          <div class="recipe">
+            <img class="r-img" data-slot="quiche" src="assets/receta-144.webp" alt="Dátiles rellenos de queso azul" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Dátiles rellenos de queso azul</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>5–7 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+          <div class="recipe">
+            <img class="r-img" data-slot="coxinha" src="assets/receta-45.webp" alt="Bocados de pollo con mole" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Bocados de pollo con mole</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>10–14 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="cat-card reveal-scale">
+        <img class="cat-ic" src="assets/decor-51cc981574.png" alt="" loading="lazy" decoding="async">
+        <h3 class="cat-title">Recetas para el desayuno</h3>
+        <div class="recipes">
+          <div class="recipe">
+            <img class="r-img" data-slot="panqueca" src="assets/receta-3.webp" alt="Huevos en salsa de tomate" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Huevos en salsa de tomate</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>13–18 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>7 ingredientes</span></div>
+            </div>
+          </div>
+          <div class="recipe">
+            <img class="r-img" data-slot="churros" src="assets/receta-4.webp" alt="Frittata de espinaca y feta" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Frittata de espinaca y feta</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>15–19 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="cat-card reveal-scale">
+        <img class="cat-ic" src="assets/decor-02574b6b83.png" alt="" loading="lazy" decoding="async">
+        <h3 class="cat-title">Recetas con carnes y pescados</h3>
+        <div class="recipes">
+          <div class="recipe">
+            <img class="r-img" data-slot="tilapia" src="assets/receta-79.webp" alt="Cerdo crujiente con ajonjolí" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Cerdo crujiente con ajonjolí</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>8–12 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+          <div class="recipe">
+            <img class="r-img" data-slot="bisteca" src="assets/receta-94.webp" alt="Bacalao al pimentón ahumado" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Bacalao al pimentón ahumado</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>13–18 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="cat-card reveal-scale">
+        <img class="cat-ic" src="assets/decor-2ecc077730.webp" alt="" loading="lazy" decoding="async">
+        <h3 class="cat-title">Recetas para cenas especiales</h3>
+        <div class="recipes">
+          <div class="recipe">
+            <img class="r-img" data-slot="chester" src="assets/receta-47.webp" alt="Tazón de pollo estilo shawarma" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Tazón de pollo estilo shawarma</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>11–15 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>7 ingredientes</span></div>
+            </div>
+          </div>
+          <div class="recipe">
+            <img class="r-img" data-slot="filemignon" src="assets/receta-109.webp" alt="Betabel asado con queso fresco" loading="lazy" decoding="async">
+            <div class="r-body">
+              <div class="r-name">Betabel asado con queso fresco</div>
+              <div class="r-meta"><span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>18–23 min</span><span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>6 ingredientes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="preparar-more reveal">
+      <h3>¡Y mucho más! 🎉</h3>
+      <p>Estas son solo 8 de las <strong>200 recetas</strong>. Encontrarás carnes, pescados, verduras, postres, aperitivos y desayunos.</p>
+      <a href="#oferta" class="btn btn-green btn-pulse-green">Ver las 200 recetas →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section beneficios">
+  <div class="container">
+    <h2 class="reveal">Principales <span class="hl-amber">ventajas</span> del recetario:</h2>
+    <div class="ben-grid stagger">
+
+      <div class="ben">
+        <div class="ben-badge">
+          <svg viewBox="0 0 32 32" fill="#fff"><path d="M11.2 4.2 9.6 7.3C10.8 7.1 13.2 7 16 7s5.2.1 6.4.3l-1.6-3.1A1 1 0 0 0 19.9 3.7h-7.8a1 1 0 0 0-.9.5z"></path><path d="M22.6 9.2C21.2 8.8 18.7 8.6 16 8.6s-5.2.2-6.6.6C7 10.3 4 13.7 4 18.6 4 24 9 28 16 28s12-4 12-9.4c0-4.9-3-8.3-5.4-9.4zM17 21.6V23a1 1 0 1 1-2 0v-1.3c-1.3-.2-2.4-1-2.7-2.1a1 1 0 0 1 1.9-.6c.2.5.9.9 1.8.9 1 0 1.7-.5 1.7-1 0-.4-.2-.8-1.8-1.2-1.5-.4-3.3-1.1-3.3-3.1 0-1.3 1-2.4 2.4-2.7V11a1 1 0 1 1 2 0v1.3c1.1.3 1.9.9 2.3 1.8a1 1 0 0 1-1.8.8c-.2-.4-.7-.8-1.5-.8-1 0-1.4.5-1.4.9 0 .4.2.7 1.8 1.1 1.5.4 3.3 1.1 3.3 3.2 0 1.4-1 2.4-2.5 2.7z"></path></svg>
+        </div>
+        <div class="ben-title">Menos tiempo <span class="hl-amber">buscando ideas</span></div>
+        <div class="ben-desc">Encuentra opciones para planear tus comidas sin empezar de cero.</div>
+      </div>
+
+      <div class="ben">
+        <div class="ben-badge">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="18" r="8.5"></circle><path d="M16 14v4l3 1.8"></path><path d="M5.5 8.5 9.5 11M26.5 8.5 22.5 11M9 27l-2 2.2M23 27l2 2.2"></path></svg>
+        </div>
+        <div class="ben-title">Recetas fáciles de seguir</div>
+        <div class="ben-desc">Consulta los ingredientes, la temperatura y el tiempo antes de cocinar.</div>
+      </div>
+
+      <div class="ben">
+        <div class="ben-badge">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12.5" r="6.5"></circle><path d="M16 9.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff" stroke="none"></path><path d="M12.5 18.5 9.5 28l4-2.4 2 2.9 2-2.9 4 2.4-3-9.5"></path></svg>
+        </div>
+        <div class="ben-title">Consulta en cualquier dispositivo</div>
+        <div class="ben-desc">Abre el recetario en el área de miembros y descárgalo como PDF.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section leque">
+  <div class="container">
+    <h2 class="reveal">🎁 Los bonos que <span class="hl-amber">vienen incluidos</span></h2>
+    <p class="leque-sub reveal">Seis bonos para organizar tus compras, planear tu menú, dar sabor a tus comidas y cuidar la freidora.</p>
+
+
+
+    <div class="leque-grid stagger">
+      <div class="lcard">
+        <div class="limg"><img src="assets/producto-1.webp" alt="Menú mensual para freidora de aire" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">Menú mensual para freidora de aire</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+      <div class="lcard">
+        <div class="limg"><img src="assets/producto-2.webp" alt="Condimentos y marinadas" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">Condimentos y marinadas</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+      <div class="lcard">
+        <div class="limg"><img src="assets/producto-3.webp" alt="30 salsas caseras" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">30 salsas caseras</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+      <div class="lcard">
+        <div class="limg"><img src="assets/producto-4.webp" alt="20 jugos y bebidas" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">20 jugos y bebidas</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+      <div class="lcard">
+        <div class="limg"><img src="assets/producto-5.webp" alt="Guía de limpieza" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">Guía de limpieza</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+    <div class="lcard">
+        <div class="limg"><img src="assets/producto-6.webp" alt="Lista de compras" loading="lazy" decoding="async"></div>
+        <div class="lbody"><span class="lname">Lista de compras</span><span class="lprice"><b>INCLUIDO</b></span></div>
+      </div>
+      </div>
+
+    <div class="leque-cta reveal"><a href="#oferta" class="btn btn-green btn-pulse-green">Quiero el recetario y los bonos →</a></div>
+  </div>
+</section>
+
+<section class="section offer">
+  <div class="container">
+    <div class="oferta-card reveal-scale" id="oferta">
+      <img class="oferta-mockup" src="assets/oferta.webp" alt="Recetario y seis bonos" loading="lazy" decoding="async">
+      <h3>200 RECETAS PARA FREIDORA DE AIRE</h3>
+      <div class="vstack" style="margin:6px 0 10px">
+        <div class="vs-row"><span class="vs-ck">✓</span> Recetario en PDF<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> Lista de compras<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> Condimentos y marinadas<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> 30 salsas caseras<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> Menú mensual<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> 20 jugos y bebidas<b>Incluido</b></div>
+        <div class="vs-row"><span class="vs-ck">✓</span> Guía de limpieza<b>Incluido</b></div>
+        <div class="vs-total">Recetario + 6 bonos</div>
+      </div>
+      <hr class="oferta-divider">
+      <div class="oferta-de">Pago único:</div>
+      <div class="oferta-price"><span>US$ 7</span></div>
+      <div class="oferta-avista">SIN PAGOS RECURRENTES</div>
+      <a href="https://pay.hotmart.com/R108796728S?checkoutMode=10" rel="noopener" class="btn btn-ambar btn-pulse">SÍ, QUIERO MIS 200 RECETAS →</a>
+    </div>
+    <div class="oferta-email">📧 RECIBE TUS INSTRUCCIONES DE ACCESO POR CORREO</div>
+  </div>
+</section>
+
+<section class="section guarantee">
+  <div class="container">
+    <svg class="seal reveal-scale" role="img" aria-label="Compra a través de Hotmart" style="display:block;max-width:140px;margin:0 auto 18px" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><path fill="#6c724f" d="M60 7 94 19v22c0 20-12 35-34 45-22-10-34-25-34-45V19z"></path><path d="m46 44 9 9 19-19" fill="none" stroke="#fffde8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 class="reveal">COMPRA Y ACCESO A TRAVÉS DE HOTMART</h3>
+    <p class="g-text reveal">Una vez confirmado el pago, recibirás un correo para acceder al área de miembros. Si necesitas un reembolso, puedes consultar el plazo aplicable a tu compra en Hotmart.</p>
+    <div class="g-pills stagger">
+      <div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg> Pago en Hotmart</div>
+      <div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.3c0-1-1-1.6-2.5-1.6s-2.5.6-2.5 1.8.9 1.5 2.5 1.8 2.5.8 2.5 1.9-1 1.7-2.5 1.7-2.5-.7-2.5-1.7M12 6.4v11.2"></path></svg> Consulta de reembolso</div>
+      <div class="g-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg> Acceso en línea</div>
+      <div class="g-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg> PDF descargable</div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="container">
+    <h2 class="reveal">Preguntas frecuentes</h2>
+    <div class="faq-wrap stagger">
+      <div class="faq-item"><button class="faq-q">¿Cómo recibo el material? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Cuando se confirme el pago, Hotmart te enviará por correo el acceso al área de miembros. Allí puedes descargar el recetario y los seis bonos en PDF.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Qué tipo de recetas incluye? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Encontrarás aperitivos, desayunos, platos con carnes o verduras y postres.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Hay opciones para distintas comidas? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Sí, hay opciones para planificar comidas de diario y platos especiales.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Hay recetas para compartir en familia? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Sí. El recetario indica el número de porciones de cada plato.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Las recetas son fáciles de preparar? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Cada receta indica los ingredientes, el tiempo de cocción, la temperatura y los pasos.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Necesito experiencia de cocina? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>No. Las instrucciones se presentan paso a paso.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Dónde encuentro la lista de compras? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>La lista está incluida entre los seis bonos y se descarga por separado desde el área de miembros.</div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Necesito utensilios especiales? <span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button><div class="faq-a"><div>Los utensilios dependen de cada receta. Usa recipientes aptos para tu modelo de freidora.</div></div></div>
+    </div>
+
+    <div class="faq-cta reveal">
+      <a href="#oferta" class="btn btn-green btn-pulse-green">Quiero cambiar mis comidas →</a>
+      <div class="vagas"><span class="vagas-inner">200 recetas + 6 bonos</span></div>
+    </div>
+
+    <div class="site-footer">
+      <p>© 2026 · 200 recetas para freidora de aire</p>
+      <div class="links"><a href="https://hotmart.com/es/legal/terminos-de-uso" rel="noopener">Términos de uso de Hotmart</a> | <a href="https://hotmart.com/es/legal/politica-de-privacidad" rel="noopener">Política de privacidad de Hotmart</a></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.appdemo{background:#faf7ec;text-align:center;overflow:hidden}
+.appdemo .ad-tag{display:inline-block;background:#cf8236;color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:40px;margin-bottom:18px}
+.appdemo h2{color:#2c3110;font-size:32px;line-height:1.25;max-width:700px;margin:0 auto 14px}
+.appdemo .ad-sub{color:#6a6f5c;font-size:17px;max-width:640px;margin:0 auto 30px;line-height:1.55}
+.ad-marquee{width:100%;overflow:hidden;padding:6px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ad-track{display:flex;width:max-content;animation:admarq 34s linear infinite}
+.ad-slide{flex:none;width:186px;margin-right:20px}
+.ad-phone{border-radius:26px;background:#20241a;padding:7px;box-shadow:0 20px 40px -18px rgba(30,35,10,.5)}
+.ad-phone img{width:100%;display:block;border-radius:20px}
+.ad-cap{margin-top:10px;font-weight:700;color:#3a9043;font-size:13px}
+@keyframes admarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ad-access{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:22px auto 0;max-width:680px}
+.ad-ac{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#6a6f5c;font-weight:500}
+.ad-ac b{font-size:17px;font-weight:400}
+@media(max-width:768px){.appdemo h2{font-size:24px}.appdemo .ad-sub{font-size:15px}.ad-slide{width:158px;margin-right:16px}.ad-track{animation-duration:26s}}
+
+/* ===== REFINO DE ACABAMENTO (tipografia + congruência de cards) ===== */
+html{scroll-behavior:smooth}
+h1,h2,h3{text-wrap:balance}
+.ad-sub,.sub,.lead,.ben-desc,.faq-a,.bonus-sub,.g-text{line-height:1.62}
+.bonus-card,.cat-card,.chef-card,.faq-item,.solution-card,.ben,.fb-card{border-radius:16px}
+
+/* ===== Perfeito pra você (identificação) ===== */
+.perfeito{background:var(--creme-soft)}
+.perfeito h2{color:var(--oliva-dark);font-size:30px;text-align:center;margin:0 auto 30px;max-width:680px}
+@media(max-width:768px){.perfeito h2{font-size:24px}}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:920px;margin:0 auto}
+@media(max-width:760px){.pv-grid{grid-template-columns:1fr}}
+.pv-item{display:flex;gap:12px;align-items:flex-start;background:var(--branco);border:1px solid rgba(96,102,76,.14);border-radius:16px;padding:15px 16px;font-family:var(--font-body);font-size:15px;line-height:1.45;color:var(--preto);box-shadow:var(--shadow-card)}
+.pv-ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cta-green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px;margin-top:1px}
+
+/* ===== Empilhamento centralizado (oferta) ===== */
+.vstack .vs-row{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:center;padding:9px 6px;border-bottom:1px dashed rgba(96,102,76,.16);font-family:var(--font-body);font-size:14.5px;line-height:1.35;color:var(--preto)}
+.vstack .vs-row:last-of-type{border-bottom:none}
+.vs-ck{color:var(--cta-green-d);font-weight:800;font-size:14px}
+.vstack .vs-row b{font-family:var(--font-head);font-weight:700;color:var(--oliva-deep);white-space:nowrap}
+.vs-total{display:flex;justify-content:center;align-items:baseline;gap:10px;padding:14px 6px 2px;margin-top:6px;border-top:2px solid rgba(96,102,76,.20);font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--oliva-deep)}
+.vs-total s{color:#c0392b;font-size:19px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.lcard .lbody{text-align:center!important;align-items:center!important;justify-content:center;gap:4px}
+.lcard .lname{width:100%}
+.lprice{display:block;margin-top:2px;font-size:15px;font-family:var(--font-body)}
+.lprice s{color:#c0392b;opacity:.85;margin-right:5px}
+.lprice b{color:#2e7d32;font-weight:800}
+
+
+/* 27/09 · bônus: imagem em creme claro + card com relevo */
+.leque-grid .lcard{background:#fff;border:1px solid rgba(120,95,40,.16);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(70,55,20,.08),0 10px 18px -8px rgba(70,55,20,.22),0 30px 48px -26px rgba(40,50,10,.45)}
+.leque-grid .lcard .limg{background:#F8F1E3;border-bottom:1px solid rgba(120,95,40,.14)}
+.leque-grid .lcard .lbody{background:linear-gradient(180deg,#fff 0%,#FDFBF6 100%)}
+
+/* 30/09 · depoimentos WhatsApp: pontinhos abaixo do print, sem cobrir a mensagem */
+
+.wpp .carousel-track{border-radius:16px}
+.wpp .car-dots{position:static;transform:none;justify-content:center;margin-top:14px}
+.wpp .car-dots button{background:rgba(70,55,20,.22)}
+
+
+
+/* 30/09 · carrossel do app: todas as telas na mesma proporção */
+.ad-phone img{aspect-ratio:.498;object-fit:cover;object-position:top}
+
+/* 30/09 · carrossel do app: grades de receitas */
+.ad-track{animation-duration:24s}
+@media(max-width:768px){.ad-track{animation-duration:18s}}
+
+/* 30/09 · legendas do carrossel: título + benefício */
+.ad-cap{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:12px;line-height:1.2;text-align:center}
+.ad-cap b{font-family:var(--font-head);font-weight:800;color:var(--oliva-dark);font-size:15px}
+.ad-cap span{font-family:var(--font-body);font-weight:500;color:#3a9043;font-size:12.5px}
+@media(max-width:768px){.ad-cap b{font-size:14px}.ad-cap span{font-size:12px}}
+
+/* 30/09 · correção iPhone (Safari): carrosséis animados sumindo.
+   Causa: faixa larga animada + mask-image no pai = o Safari descarta as camadas e o conteúdo some.
+   Correção: animação em 3D (GPU), sem mask-image; o esfumado das bordas passa a ser uma sobreposição. */
+@keyframes fbscroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes admarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes heroL{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes heroR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.fb-marquee,.ad-track,.hero-bg .bg-row{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+.carousel-track{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fb-marquee-wrap,.ad-marquee{-webkit-mask-image:none!important;mask-image:none!important;position:relative}
+.fb-marquee-wrap::before,.fb-marquee-wrap::after,.ad-marquee::before,.ad-marquee::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:2;pointer-events:none}
+.fb-marquee-wrap::before{left:0;background:linear-gradient(90deg,#6c724f,rgba(108,114,79,0))}
+.fb-marquee-wrap::after{right:0;background:linear-gradient(270deg,#6c724f,rgba(108,114,79,0))}
+.ad-marquee::before{left:0;background:linear-gradient(90deg,#faf7ec,rgba(250,247,236,0))}
+.ad-marquee::after{right:0;background:linear-gradient(270deg,#faf7ec,rgba(250,247,236,0))}
+.fb-card img,.ad-phone img,.slide img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</body>
+</html>
